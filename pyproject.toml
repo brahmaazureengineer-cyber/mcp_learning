@@ -1,0 +1,28 @@
+[project]
+name = "mcp-learning"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.0",
+    "fastmcp>=4.2.6",
+    "node>=2.2.0",
+    "npx>=0.1.8",
+    "nvm>=1.0.21",
+]
+
+[project.scripts]
+mcp-learning = "mcp_learning.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_learning"]
